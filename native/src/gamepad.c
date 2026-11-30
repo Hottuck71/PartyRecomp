@@ -159,13 +159,13 @@ static void read_pad(Pad* p, float dt) {
     in.pointer = fabsf(p->x) <= 1.0f && fabsf(p->y) <= 1.0f;
 
     /* Real motion: gravity and shakes as the remote's accelerometer would feel them. SDL's axes for a pad held
-       in front of you: +x right, +y up, +z towards you. The stand-in's: +x for a tilt to the right, +y for the tip
-       tipped up, +z up. */
+       in front of you: +x right, +y up, +z towards you. A Wii Remote's accelerometer: +x its left side, +y from
+       its tip towards its base (towards you, for a remote pointed at the screen), +z up out of its buttons. */
     float a[3];
     if (p->accel && !tilting && SDL_GetGamepadSensorData(g, SDL_SENSOR_ACCEL, a, 3)) {
         in.motion = 1;
         in.accel[0] = -a[0] / SDL_STANDARD_GRAVITY;
-        in.accel[1] = -a[2] / SDL_STANDARD_GRAVITY;
+        in.accel[1] = a[2] / SDL_STANDARD_GRAVITY;
         in.accel[2] = a[1] / SDL_STANDARD_GRAVITY;
     }
     if (in.buttons || in.swing > 0 || rx || ry || lx || ly) frames_with_input++;
