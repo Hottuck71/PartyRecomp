@@ -56,10 +56,31 @@ Most of Wii Party already runs at 60 fps; some modes ask for 30, as on the Wii. 
 "60 fps everywhere"** runs those at 60 too, by turning on a switch the game's developers left in: the game then
 works out its own timing for 60, so it plays at its normal speed. Online games always use the default.
 
+**Saves from a Wii or Dolphin:** on the Play tab, under **Save data**, **Import save** takes a `data.bin` copied to
+an SD card from a real Wii (Wii Options, Data Management, Save Data; it's in `private/wii/title/SUPE` on the card) or
+exported by Dolphin, as well as a loose `wiiparty.bin` or the Miis' `RFL_DB.dat`. **Import from Dolphin** takes
+Dolphin's Wii Party save and Miis straight from its folders. Your old save is kept in `save-backups` first.
+
+**Mods made for Dolphin:** put each mod in its own folder in `mods` next to the game (Recomp Hub does this for you
+from a .zip or a folder, on the game's **Mods** page, with a tick box to switch each one on or off). The game reads:
+
+- **texture packs**: PNGs with Dolphin's names (`tex1_..._<hash>_<format>.png`), HD ones too;
+- **Riivolution** disc mods (`riivolution\*.xml` and the files it names) and plain `files` folders laid out like
+  the disc's: they replace the disc's files;
+- **Gecko and Action Replay codes**: Dolphin's `GameSettings` .ini, a .txt of codes, or a .gct.
+
+What a recomp can't take is anything that changes the game's program (assembly codes such as C2, code patches, and
+new `.rel` modules), since the program is already translated; the report names those parts. For mods that need them,
+Recomp Hub can play the game in Dolphin instead, with the same mods and your save. Online, only texture packs are
+used, so every PC's game stays the same. `--dump-textures <folder>` saves each texture the game draws under Dolphin's
+name, to make packs.
+
 ## Playing online
 
 Everyone plays the host's game and save; only controller input travels (lockstep, like Dolphin's netplay), so it
-stays smooth: about 50 ms of input delay on a home network. Players connect through a small relay server that
+stays smooth: about 67 ms of input delay on a home network, more over the internet, measured when the room starts.
+A room window shows each player's number, name, controller and delay as they join, and the host presses **Start
+now** when everyone's in (the room doesn't need to be full). Players connect through a small relay server that
 anyone can run, on **Windows** (double-click `relay\Start relay.bat`) or **Ubuntu** (one C file, a systemd
 service). A relay already running for ResortRecomp serves PartyRecomp too. Step by step:
 **[docs/ONLINE-SERVER.md](docs/ONLINE-SERVER.md)** (also in the download as `relay\SERVER-SETUP.txt`).

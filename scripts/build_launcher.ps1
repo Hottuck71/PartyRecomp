@@ -31,7 +31,7 @@ try {
     $rcobj = (Resolve-Path -Relative $obj) + '\launcher_rc.o'
     & windres "-I$inc" launcher/launcher.rc -O coff -o $rcobj
     if ($LASTEXITCODE) { throw 'launcher.rc' }
-    $srcs = 'launcher.cpp', 'mii_db.cpp', 'mii_maker.cpp', 'mii_render.cpp', 'room_code.cpp', 'remote_tab.cpp', 'joycon_tab.cpp', 'builder.cpp' |
+    $srcs = 'launcher.cpp', 'mii_db.cpp', 'mii_maker.cpp', 'mii_render.cpp', 'room_code.cpp', 'remote_tab.cpp', 'joycon_tab.cpp', 'builder.cpp', 'wii_save.cpp' |
         ForEach-Object { "launcher/$_" }
     $srcs += 'imgui.cpp', 'imgui_draw.cpp', 'imgui_tables.cpp', 'imgui_widgets.cpp' | ForEach-Object { Join-Path $ImGui $_ }
     $srcs += 'imgui_impl_sdl3.cpp', 'imgui_impl_sdlrenderer3.cpp' | ForEach-Object { Join-Path $ImGui "backends\$_" }

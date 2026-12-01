@@ -28,3 +28,4 @@
 801CC76C memmove
 80004714 memset
 8005CE90 Force60Check
+801511F0 GXCopyTexWatch
