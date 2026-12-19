@@ -1,0 +1,25 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Wii Party",
+  "wikidata": "Q1200921",
+  "system": "Wii",
+  "type": "recomp",
+  "original": {
+    "region": "USA",
+    "serial": "SUPE01"
+  },
+  "project": "PartyRecomp",
+  "status": "released",
+  "targets": [
+    "Windows"
+  ],
+  "toolchain": "DolRecomp",
+  "approach": "Static recompilation built on the player's own PC from their own disc, with the aurora graphics layer",
+  "maintainers": [
+    {
+      "name": "Hottuck71",
+      "link": "https://github.com/Hottuck71"
+    }
+  ],
+  "notes": "Includes a setup launcher, Wii Remote, Joy-Con and gamepad support, online play with friends, save import from a Wii or Dolphin, and texture and file mods. Not every minigame and board has been played through yet."
+}
