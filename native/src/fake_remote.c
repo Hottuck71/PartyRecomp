@@ -373,9 +373,9 @@ static u8* region(u32 address, u32* available) {
 }
 
 /* A Nunchuk set up with 0xAA at its 0xF0 and a key at 0x40 sends its registers and data encrypted, and the game
-   sets the Nunchuk up that way. WPAD works the key into two eight-byte tables, at 0xB14 and 0xB1C of its channel
-   block (0x8002C6D0), and decodes the byte at register address a as (byte ^ b1c[a & 7]) + b14[a & 7]
-   (0x8002D2E0). The stand-in encodes with those same tables, the reverse, which gives what a real Nunchuk given
+   sets the Nunchuk up that way. WPAD works the key into two eight-byte tables, at 0xB1C and 0xB24 of its channel
+   block (by 0x801891F8), and decodes the byte at register address a as (byte ^ b24[a & 7]) + b1c[a & 7]
+   (by 0x801898D4). The stand-in encodes with those same tables, the reverse, which gives what a real Nunchuk given
    that key sends. */
 static int nunchuk_encrypted(void) { return R->nunchuk && !R->mp_active && !R->mp_switching && R->ext_reg[0xF0] == 0xAA; }
 
@@ -393,7 +393,7 @@ static void encrypt(u8* data, u32 size, u32 address) {
     if (!block) return;
     for (u32 i = 0; i < size; i++) {
         u32 k = (address + i) & 7u;
-        data[i] = (u8)((u8)(data[i] - block[0xB14 + k]) ^ block[0xB1C + k]);
+        data[i] = (u8)((u8)(data[i] - block[0xB1C + k]) ^ block[0xB24 + k]);
     }
 }
 
